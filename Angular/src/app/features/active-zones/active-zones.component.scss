@@ -1,0 +1,215 @@
+// features/active-zones/active-zones.component.scss
+// Matches MainWindow.xaml's DataGrid style resource exactly:
+// row bg #161B22, alternating #0E1117, header bg #DCDCDC/black,
+// grid lines #2A2F3A, text #DCDCDC.
+
+.active-zones-page {
+  padding: 1rem;
+  color: var(--fg-text, #DCDCDC);
+}
+
+.header-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+
+  h2 {
+    margin: 0;
+    font-size: 1.1rem;
+  }
+
+  .candle-stamp {
+    color: #7A7F8A;
+    font-size: 0.85rem;
+    font-family: monospace;
+  }
+
+  .count-label {
+    color: var(--fg-text, #DCDCDC);
+    font-size: 0.9rem;
+  }
+
+  .search-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    margin-left: auto;
+
+    .search-input-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+
+    input {
+      padding: 0.3rem 1.6rem 0.3rem 0.5rem; // right-padded so text doesn't run under the clear button
+      background: #161B22;
+      border: 1px solid #2A2F3A;
+      color: #DCDCDC;
+      border-radius: 3px;
+      width: 150px;
+    }
+
+    .clear-search-btn {
+      position: absolute;
+      right: 0.3rem;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: #7A7F8A;
+      font-size: 0.8rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 0.1rem 0.25rem;
+
+      &:hover {
+        color: #DCDCDC;
+      }
+    }
+  }
+
+  button {
+    padding: 0.4rem 0.9rem;
+    cursor: pointer;
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  }
+}
+
+.error-banner {
+  background: #fdecea;
+  color: #a12622;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.empty-state {
+  color: #7A7F8A;
+  font-style: italic;
+}
+
+.grid-wrapper {
+  max-height: 45vh;
+  overflow-y: auto;
+  border: 1px solid #2A2F3A;
+}
+
+.zones-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+
+  th, td {
+    text-align: left;
+    padding: 0.4rem 0.6rem;
+    border-bottom: 1px solid #2A2F3A;
+  }
+
+  th {
+    background: #DCDCDC;
+    color: #000;
+    font-weight: bold;
+    position: sticky;
+    top: 0;
+  }
+
+  tbody tr {
+    background: #161B22;
+    cursor: pointer;
+
+    &:nth-child(even) {
+      background: #0E1117;
+    }
+
+    &:hover {
+      background: #1e2530;
+    }
+
+    &.selected {
+      outline: 2px solid var(--accent, #3498DB);
+      outline-offset: -2px;
+    }
+  }
+}
+
+.pair-cell {
+  font-weight: 600;
+}
+
+.trend-cell {
+  white-space: nowrap;
+  font-family: monospace;
+  font-size: 0.8rem;
+}
+
+.trend-bullish {
+  color: #1b6e2c;
+  font-weight: 700;
+}
+
+.trend-bearish {
+  color: #8b1a1a;
+  font-weight: 700;
+}
+
+.trend-neutral {
+  color: #7A7F8A;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.zone-demand { background: #27ae6033; color: #2ecc71; }
+.zone-supply { background: #c0392b33; color: #e74c3c; }
+.actionable-yes { background: #27ae6033; color: #2ecc71; }
+.actionable-no { background: #ffffff1a; color: #7A7F8A; }
+.actionable-unknown { background: #f1c40f33; color: #f1c40f; }
+
+.chart-panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  height: 340px;
+}
+
+.chart-block {
+  border: 1px solid #2A2F3A;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+
+  .chart-label {
+    font-weight: bold;
+    padding: 0.4rem 0.6rem;
+    color: #DCDCDC;
+  }
+
+  img {
+    flex: 1;
+    width: 100%;
+    object-fit: contain;
+    background: #000;
+  }
+}
+
+.actionable-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+}

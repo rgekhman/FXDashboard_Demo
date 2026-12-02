@@ -1,0 +1,107 @@
+<!-- features/active-zones/active-zones.component.html -->
+
+<div class="active-zones-page">
+  <div class="header-row">
+    @if (lastCandleEastern) {
+      <span class="candle-stamp">Last candle: {{ lastCandleEastern }} ET</span>
+    }
+    <span class="count-label">{{ actionableCount }} actionable / {{ filteredZones.length }} shown</span>
+    @if (isEditor) {
+      <label class="actionable-toggle">
+        <input type="checkbox" [(ngModel)]="actionableOnly" />
+        Actionable zones only
+      </label>
+    }
+    <label class="search-label">
+      Search pair:
+      <span class="search-input-wrap">
+        <input type="text" [(ngModel)]="searchText" placeholder="e.g. EUR" />
+        @if (searchText) {
+          <button type="button" class="clear-search-btn" (click)="searchText = ''" aria-label="Clear search">✕</button>
+        }
+      </span>
+    </label>
+    <button (click)="loadZones()" [disabled]="loading">
+      {{ loading ? 'Refreshing…' : 'Refresh' }}
+    </button>
+  </div>
+
+  @if (error) {
+    <div class="error-banner">{{ error }}</div>
+  }
+
+  @if (loading && zones.length === 0) {
+    <p class="empty-state">Loading…</p>
+  }
+
+  @if (!loading && !error && zones.length === 0) {
+    <p class="empty-state">No active zones right now. Run a scan (Step 1 → Step 2) to populate this list.</p>
+  }
+  @if (!loading && !error && zones.length > 0 && filteredZones.length === 0) {
+    <p class="empty-state">No zones match the current filters.</p>
+  }
+
+  @if (filteredZones.length > 0) {
+    <div class="grid-wrapper">
+      <table class="zones-table">
+        <thead>
+          <tr>
+            <th>Pair</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Zone Range</th>
+            <th>Live Price</th>
+            <th>Trend (D / H4 / M15 / M5)</th>
+            <th>Actionable</th>
+            <th>Mini-Zone</th>
+            <th>Scanned</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (zone of filteredZones; track zone.pair + zone.zoneType + zone.zoneH4Start) {
+            <tr (click)="selectRow(zone)" [class.selected]="zone.pair === selectedPair">
+              <td class="pair-cell">{{ zone.pair }}</td>
+              <td><span class="badge" [ngClass]="zoneTypeClass(zone.zoneType)">{{ zone.zoneType | titlecase }}</span></td>
+              <td>{{ zone.zoneStatus | titlecase }}@if (zone.zonesMerged > 1) { <small>({{ zone.zonesMerged }} merged)</small> }@if (zone.isManual) { <small>(manual)</small> }</td>
+              <td>{{ zone.zoneH4Start | number:'1.5-5' }} – {{ zone.zoneH4End | number:'1.5-5' }}</td>
+              <td>{{ zone.livePrice != null ? (zone.livePrice | number:'1.5-5') : '—' }}</td>
+              <td class="trend-cell">
+                <span [ngClass]="trendClass(zone.trendDirection)">{{ zone.trendDirection ?? '—' }}</span> /
+                <span [ngClass]="trendClass(zone.trendH4)">{{ zone.trendH4 ?? '—' }}</span> /
+                <span [ngClass]="trendClass(zone.trendM15)">{{ zone.trendM15 ?? '—' }}</span> /
+                <span [ngClass]="trendClass(zone.trendM5)">{{ zone.trendM5 ?? '—' }}</span>
+              </td>
+              <td>
+                <span class="badge" [ngClass]="actionableClass(zone.isActionable)" [title]="zone.actionabilityReason ?? ''">
+                  {{ actionableLabel(zone.isActionable) }}
+                </span>
+              </td>
+              <td>
+                @if (zone.miniZoneStatus) {
+                  {{ zone.miniZoneStatus }}
+                  @if (zone.miniZoneBottom != null && zone.miniZoneTop != null) {
+                    <br /><small>{{ zone.miniZoneBottom | number:'1.5-5' }} – {{ zone.miniZoneTop | number:'1.5-5' }}</small>
+                  }
+                } @else {
+                  —
+                }
+              </td>
+              <td>{{ zone.scanDateTime | date:'short' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="chart-panel">
+      <div class="chart-block">
+        <div class="chart-label">H4 — {{ selectedPair }}</div>
+        <app-secure-image [url]="miniZoneH4Url" [alt]="selectedPair + ' H4 mini-zone'" />
+      </div>
+      <div class="chart-block">
+        <div class="chart-label">M15 — {{ selectedPair }}</div>
+        <app-secure-image [url]="miniZoneM15Url" [alt]="selectedPair + ' M15 mini-zone'" />
+      </div>
+    </div>
+  }
+</div>
