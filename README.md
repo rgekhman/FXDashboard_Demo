@@ -1,5 +1,9 @@
 # AI-Converted Code Base — Angular / REST API / WPF
 
+Code samples (Angular, ASP.NET Core Web API, WPF) from
+[FXDashboard](https://github.com/rgekhman/FXDashboard) — a forex trading
+dashboard for zone-based OANDA trading.
+
 Representative, AI-assisted code samples pulled from a real production project
 (a forex zone-trading dashboard: Angular SPA + ASP.NET Core Web API + a WPF
 desktop app, all sharing one Postgres/SQLite data layer).
